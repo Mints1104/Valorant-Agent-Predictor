@@ -165,7 +165,17 @@ def build_map_table(season: str = SEASON) -> pd.DataFrame:
 # fetch_vlr_matches.py in the same columns. Checked first on three events Kaggle has: all 296
 # maps matched on every column. The app uses them, and notebook 17 tests the recommender on
 # them; every other notebook uses Kaggle alone.
-VLR_MAPS = Path(__file__).resolve().parent.parent / "data" / "vlr_maps_vct_2026_late.csv"
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+VLR_MAPS = DATA_DIR / "vlr_maps_vct_2026_late.csv"
+
+
+def vlr_map_files() -> list[Path]:
+    """Every file of maps fetch_vlr_matches.py keeps up to date, one per entry in vlr_events.csv.
+
+    A season whose first match hasn't been played yet has no file, and is skipped.
+    """
+    names = pd.read_csv(DATA_DIR / "vlr_events.csv")["file"].drop_duplicates()
+    return [path for name in names if (path := DATA_DIR / f"vlr_maps_{name}.csv").exists()]
 
 
 def load_vlr_maps(path: Path = VLR_MAPS) -> pd.DataFrame:
@@ -177,13 +187,13 @@ def load_vlr_maps(path: Path = VLR_MAPS) -> pd.DataFrame:
 
 
 def live_map_table(seasons: list[str]) -> pd.DataFrame:
-    """Every map in these Kaggle seasons, plus the newer ones from vlr.gg: what the app shows.
+    """Every map in these Kaggle seasons, plus every newer one from vlr.gg: what the app shows.
 
     A map in both is taken from Kaggle. Notebook 17 reads the vlr.gg maps separately,
     as games to score, not history.
     """
     kaggle = pd.concat([build_map_table(season) for season in seasons], ignore_index=True)
-    newer = load_vlr_maps()
+    newer = pd.concat([load_vlr_maps(path) for path in vlr_map_files()], ignore_index=True)
     newer = newer[~newer["game_id"].isin(kaggle["game_id"])]
     return (pd.concat([kaggle, newer], ignore_index=True)
             .sort_values(["played_at", "match_id", "game_id"])

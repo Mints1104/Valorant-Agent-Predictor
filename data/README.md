@@ -59,6 +59,26 @@ Kaggle alone.
 - The pages are saved in `vlr_pages/` (not committed), so re-running it reads them again
   instead of asking vlr.gg.
 
+## Kept up to date every week
+
+The [Weekly data](../.github/workflows/weekly-data.yml) workflow runs `weekly_update.py` every
+Monday at 06:00 UTC (or by hand: Actions, Weekly data, Run workflow).
+
+- **`vlr_events.csv` lists the events followed**, each with the file its maps go in
+  (`vlr_maps_vct_2027.csv` for 2027). Main VCT events only: Kickoffs, Stages, Masters and
+  Champions, not the open qualifiers. A new event is one new line.
+- **Only finished matches are fetched**, and only ones not already saved. An event's match
+  list is always read afresh; a finished match's page never changes.
+- **Every new row is checked** (`validate` in `fetch_vlr_matches.py`): five agents a side, no
+  repeats, no tied scores, a date that isn't in the future. Then the project's tests run. If
+  anything fails, nothing is saved, and GitHub emails the failure.
+- **A new agent fails the tests on purpose.** It needs a role in `src/roles.py` and an image
+  (`python fetch_icons.py`) before the app can show it.
+- **`weekly_log.csv` gets a line every run:** how many maps came in, and the recommender's
+  top-3 on them against the most-played rule, scored week by week as in notebook 17. The
+  weekly commit also stops GitHub pausing the schedule, which it does after 60 days with no
+  activity in a public repository.
+
 ## Column reference
 
 The main dataset's Kaggle page describes every file and column. A few column names differ

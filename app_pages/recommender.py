@@ -19,7 +19,7 @@ from threadpoolctl import threadpool_limits
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from dataset import live_map_table  # noqa: E402
+from dataset import live_map_table, vlr_map_files  # noqa: E402
 from recommend import Classifier, games_with, hide_results, lineup_records, lineup_table, pool_picks  # noqa: E402
 from roles import missing_roles, role, role_counts  # noqa: E402
 from icons import glass_table, lineup_html, map_background, pick_cards  # noqa: E402
@@ -57,8 +57,10 @@ EVIDENCE_WINDOW_DAYS = 180
 # "Lately", for the most-played view shown before anything is locked in.
 MOST_PLAYED_DAYS = 90
 
-# A map is in the current pool if the pros played it in the last this-many days of data.
-POOL_DAYS = 30
+# A competitive map pool always has seven maps. The current pool is the seven played most
+# recently. A fixed window ("the last month") fails at the start of a season, when only a
+# few maps have been played yet; this keeps last season's until the new ones replace them.
+POOL_SIZE = 7
 
 SHOWN = 5           # suggestions listed
 COMMON_SHOWN = 3    # most common full line-ups listed when nothing is locked in
@@ -92,8 +94,13 @@ def record_text(wins: int, known: int) -> str:
     return f"{int(wins)}–{int(known - wins)}" if known else "—"
 
 
+def data_version() -> tuple:
+    """Changes whenever the weekly job adds games, so the cached line-ups are reloaded."""
+    return tuple((path.name, path.stat().st_size, path.stat().st_mtime_ns) for path in vlr_map_files())
+
+
 @st.cache_data(ttl="12h", show_spinner="Loading every pro line-up since 2024…")
-def load_lineups():
+def load_lineups(version: tuple):
     maps = live_map_table(SEASONS)
     records = lineup_records(maps)
     if not SHOW_2026_RESULTS:
@@ -111,16 +118,16 @@ def fit_recommender(_lineups: pd.DataFrame, as_of: pd.Timestamp):
         ).fit(_lineups, as_of)
 
 
-lineups, records = load_lineups()
+lineups, records = load_lineups(data_version())
 data_ends = lineups["played_at"].max().normalize()
 as_of = data_ends + pd.Timedelta(days=1)
 model = fit_recommender(lineups, as_of)
 
 recent = lineups[lineups["played_at"] >= as_of - pd.Timedelta(days=90)]
 # Only the maps pros play now: Riot rotates the pool, and a map that has left it would get
-# suggestions from a meta that has moved on. A month, because the pool can change mid-season:
-# patch 13.04 swapped Breeze for Abyss weeks before Champions 2026.
-map_names = sorted(lineups[lineups["played_at"] >= as_of - pd.Timedelta(days=POOL_DAYS)]["map"].unique())
+# suggestions from a meta that has moved on. Patch 13.04 swapped Breeze for Abyss weeks
+# before Champions 2026, so the pool is read from the latest games, not fixed by season.
+map_names = sorted(lineups.groupby("map")["played_at"].max().nlargest(POOL_SIZE).index)
 default_map = recent["map"].value_counts().idxmax()
 all_agents = model.agents
 

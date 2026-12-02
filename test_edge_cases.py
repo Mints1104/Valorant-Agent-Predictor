@@ -14,7 +14,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
-from dataset import build_map_table, live_map_table, load_vlr_maps, split_season  # noqa: E402
+from dataset import build_map_table, live_map_table, load_vlr_maps, split_season, vlr_map_files  # noqa: E402
+from fetch_vlr_matches import validate  # noqa: E402
 from dates import load_match_dates  # noqa: E402
 from features import build_features, feature_columns  # noqa: E402
 from form import player_form  # noqa: E402
@@ -121,13 +122,26 @@ check("every map has exactly two five-agent line-ups",
       (maps["comp_a"].map(len) == 5).all() and (maps["comp_b"].map(len) == 5).all())
 check("no map is listed twice", not maps.duplicated(["match_id", "map"]).any())
 every = live_map_table(["vct_2024", "vct_2025", "vct_2026"])
-newer = load_vlr_maps()
+newer = pd.concat([load_vlr_maps(path) for path in vlr_map_files()], ignore_index=True)
 kaggle_ends = build_map_table("vct_2026")["played_at"].max()
 check("the vlr.gg maps all come after the Kaggle data, each with two five-agent line-ups",
       (newer["played_at"] > kaggle_ends).all()
       and (newer["comp_a"].map(len) == 5).all() and (newer["comp_b"].map(len) == 5).all())
 check("no map is listed twice once Kaggle and vlr.gg are combined",
       not every.duplicated("game_id").any())
+check("every season of vlr.gg maps is loaded, and only those that exist yet",
+      [p.name for p in vlr_map_files()][0] == "vlr_maps_vct_2026_late.csv" and all(p.exists() for p in vlr_map_files()))
+validate(newer.assign(comp_a=newer["comp_a"].map(tuple), comp_b=newer["comp_b"].map(tuple)))
+check("the saved vlr.gg maps pass the checks new ones must pass", True)
+sample = newer.head(3).assign(comp_a=newer["comp_a"].head(3).map(tuple), comp_b=newer["comp_b"].head(3).map(tuple))
+raises("a scraped map with four agents is refused",
+       lambda: validate(sample.assign(comp_a=[("omen", "sova", "jett", "kayo")] * 3)), ValueError, "five agents")
+raises("the same map scraped twice is refused",
+       lambda: validate(pd.concat([sample, sample.head(1)])), ValueError, "twice")
+raises("a tied score, which Valorant can't have, is refused",
+       lambda: validate(sample.assign(score_b=sample["score_a"])), ValueError, "tied")
+raises("a date in the future is refused",
+       lambda: validate(sample.assign(played_at=pd.Timestamp("2099-01-01"))), ValueError, "future")
 assets = Path(__file__).parent / "assets"
 no_image = sorted({a for comp in list(every["comp_a"]) + list(every["comp_b"]) for a in comp
                    if not (assets / "agents" / f"{a}.png").exists()}

@@ -25,8 +25,9 @@ jobs:
           path: ~/.cache/kagglehub
           key: kaggle-${{ hashFiles('src/dataset.py', 'src/dates.py', 'src/form.py') }}
 
-      # The app's requirements only, which also proves that file is enough to run it.
-      - run: pip install -r requirements.txt
+      # The app's requirements, which also proves that file is enough to run it, plus the two
+      # the scraper needs: its checks are tested too.
+      - run: pip install -r requirements.txt requests==2.34.2 beautifulsoup4==4.15.0
 
       - name: Player form only looks backwards
         run: python test_form.py

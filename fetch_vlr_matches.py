@@ -18,7 +18,18 @@ map compared with Kaggle's (`--check`):
 
 The first argument names the output file; the rest are vlr.gg event IDs, from the
 event's URL (vlr.gg/event/2766/valorant-champions-2026).
+
+Kept up to date by `update`, which the weekly GitHub workflow runs (via weekly_update.py):
+
+    python fetch_vlr_matches.py update
+
+It reads the events listed in data/vlr_events.csv, asks vlr.gg afresh which of their
+matches are finished, and fetches only the ones not already saved. New rows are checked
+(`validate`) before anything is written. To follow a new event, add a line to that file:
+main VCT events only, not the open qualifiers, whose teams aren't the pros this app follows.
 """
+
+import ast
 
 import re
 import sys
@@ -34,6 +45,7 @@ PAUSE_SECONDS = 3
 ROOT = Path(__file__).parent
 OUT_DIR = ROOT / "data"
 PAGE_DIR = OUT_DIR / "vlr_pages"
+EVENTS_FILE = OUT_DIR / "vlr_events.csv"
 
 # A match page's `data-utc-ts` is not UTC: checked on Champions 2026, a stamp of 05:00
 # sits beside a header reading 10:00 BST, so it is US Eastern time. Times are stored in
@@ -50,10 +62,10 @@ COLUMNS = ["match_id", "game_id", "played_at", "event", "tournament", "stage", "
            "score_a", "score_b", "team_a_won", "patch"]
 
 
-def page(path: str) -> str:
-    """One vlr.gg page, from the saved copy if there is one."""
+def page(path: str, fresh: bool = False) -> str:
+    """One vlr.gg page, from the saved copy if there is one, unless `fresh` is asked for."""
     saved = PAGE_DIR / (path.strip("/").replace("/", "_").replace("?", "_") + ".html")
-    if saved.exists():
+    if saved.exists() and not fresh:
         return saved.read_text(encoding="utf-8")
     time.sleep(PAUSE_SECONDS)
     response = requests.get(f"https://www.vlr.gg{path}", headers=HEADERS, timeout=30)
@@ -63,10 +75,14 @@ def page(path: str) -> str:
     return response.text
 
 
-def event_match_ids(event_id: int) -> list[int]:
-    """The IDs of every match listed on one event's match page."""
-    soup = BeautifulSoup(page(f"/event/matches/{event_id}/?series_id=all"), "html.parser")
-    ids = [int(a["href"].strip("/").split("/")[0]) for a in soup.select("a.match-item")]
+def event_match_ids(event_id: int, fresh: bool = False) -> list[int]:
+    """The IDs of every finished match listed on one event's match page.
+
+    A match that is live or still to come is left out, to be picked up once it's over.
+    """
+    soup = BeautifulSoup(page(f"/event/matches/{event_id}/?series_id=all", fresh), "html.parser")
+    ids = [int(a["href"].strip("/").split("/")[0]) for a in soup.select("a.match-item")
+           if (status := a.select_one(".ml-status")) and status.get_text(strip=True) == "Completed"]
     return list(dict.fromkeys(ids))
 
 
@@ -123,15 +139,70 @@ def match_maps(match_id: int) -> list[dict]:
     return rows
 
 
-def fetch_events(event_ids: list[int]) -> pd.DataFrame:
+def fetch_events(event_ids: list[int], skip=(), fresh: bool = False) -> pd.DataFrame:
+    """Every map of every finished match in these events, except matches in `skip`."""
     rows = []
+    skip = set(skip)
     for event_id in event_ids:
-        ids = event_match_ids(event_id)
+        ids = [m for m in event_match_ids(event_id, fresh) if m not in skip]
         before = len(rows)
         for match_id in ids:
             rows.extend(match_maps(match_id))
-        print(f"  event {event_id}: {len(ids)} matches, {len(rows) - before} maps")
+        print(f"  event {event_id}: {len(ids)} new matches, {len(rows) - before} maps")
     return pd.DataFrame(rows, columns=COLUMNS)
+
+
+def validate(maps: pd.DataFrame) -> None:
+    """Raise if any row looks wrong, so that a change to vlr.gg's pages can't slip bad data in."""
+    problems = []
+    for side in ("comp_a", "comp_b"):
+        bad = ~maps[side].map(lambda c: isinstance(c, tuple) and len(c) == 5 and all(c))
+        if bad.any():
+            problems.append(f"{bad.sum()} rows without five agents in {side}")
+    if maps["game_id"].duplicated().any():
+        problems.append("a game_id appears twice")
+    if (maps["score_a"] == maps["score_b"]).any() or (maps[["score_a", "score_b"]] < 0).any().any():
+        problems.append("a map with a tied or negative score")
+    if not maps["map_picked_by"].isin(["team_a", "team_b", "decider"]).all():
+        problems.append("an unknown map_picked_by value")
+    if maps[["map", "team_a", "team_b", "played_at"]].isna().any().any() or (maps["map"] == "").any():
+        problems.append("a missing map, team or date")
+    tomorrow = pd.Timestamp.now() + pd.Timedelta(days=1)
+    if ((maps["played_at"] < pd.Timestamp("2024-01-01")) | (maps["played_at"] > tomorrow)).any():
+        problems.append("a date before 2024 or in the future")
+    if problems:
+        raise ValueError("vlr.gg data failed its checks: " + "; ".join(problems))
+
+
+def read_saved(path: Path) -> pd.DataFrame:
+    """A file this script wrote, with the line-ups back as tuples."""
+    saved = pd.read_csv(path, parse_dates=["played_at"])
+    for side in ("comp_a", "comp_b"):
+        saved[side] = saved[side].map(ast.literal_eval)
+    return saved
+
+
+def update() -> pd.DataFrame:
+    """Add every newly finished match of the events in data/vlr_events.csv. Returns the new maps."""
+    events = pd.read_csv(EVENTS_FILE)
+    added = []
+    for name, group in events.groupby("file", sort=False):
+        path = OUT_DIR / f"vlr_maps_{name}.csv"
+        saved = read_saved(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
+        print(f"{path.name}: {len(saved)} maps saved")
+        new = fetch_events(list(group["event_id"]), skip=saved["match_id"], fresh=True)
+        if new.empty:
+            continue
+        validate(new)
+        validate(pd.concat([saved, new], ignore_index=True))
+        # Appended in date order, never re-sorting what's saved, so earlier rows stay as they were.
+        both = pd.concat([saved, new.sort_values(["played_at", "match_id", "game_id"])], ignore_index=True)
+        both.to_csv(path, index=False)
+        added.append(new)
+    new = pd.concat(added, ignore_index=True) if added else pd.DataFrame(columns=COLUMNS)
+    span = f", {new['played_at'].min():%d %b} to {new['played_at'].max():%d %b %Y}" if len(new) else ""
+    print(f"\n  {len(new)} new maps{span}")
+    return new
 
 
 def kaggle_2026() -> pd.DataFrame:
@@ -162,6 +233,9 @@ def check_against_kaggle(scraped: pd.DataFrame) -> None:
 
 
 def main() -> None:
+    if sys.argv[1:] == ["update"]:
+        update()
+        return
     name, *rest = sys.argv[1:]
     event_ids = [int(a) for a in rest if a.isdigit()]
     print(f"fetching events {event_ids} from vlr.gg")

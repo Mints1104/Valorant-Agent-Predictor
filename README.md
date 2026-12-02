@@ -83,7 +83,7 @@ were measured across every agent, so they don't cover a shortened list.
 | [VCT 2025, all events](https://www.kaggle.com/datasets/piyush86kumar/valorant-vct-2025-all-events) (version 1) | 2025 match dates |
 | [VCT 2024, all events](https://www.kaggle.com/datasets/piyush86kumar/valorant-champions-tour-2024-all-events) (version 3) | 2024 match dates |
 | vlr.gg, read by [`fetch_vlr_dates.py`](fetch_vlr_dates.py) | 2026 match dates (504 of 504 matched on 2025) |
-| vlr.gg, read by [`fetch_vlr_matches.py`](fetch_vlr_matches.py) | Stage 2 and Champions 2026, played after the Kaggle data ends (702 maps): the app, and notebook 17's test |
+| vlr.gg, read by [`fetch_vlr_matches.py`](fetch_vlr_matches.py) | Stage 2 and Champions 2026, played after the Kaggle data ends (702 maps): the app, and notebook 17's test. Then every new week's games, fetched by a weekly workflow |
 
 2024 and 2025 (2,376 maps) are for learning, 2026 (886 maps) for testing. 2021–2023 have no
 dates, so they're left out. Once the tests had run, the live app was retrained on all three
@@ -115,9 +115,9 @@ Problems found and fixed (in `src/dataset.py`):
 - It imitates the pros. Nothing here shows its picks win more.
 - Win–loss records in the app reflect the teams too, and the two can't be separated.
 - "No synergy" isn't proof there is none. One season is too small to see a 5-point effect.
-- The app's recommender is trained on games up to Champions 2026 (18 October 2026), the end
-  of the season. It offers only the maps played in the last month of that data, the current
-  pool.
+- The app's recommender is trained on every game up to the latest week. Each Monday a GitHub
+  workflow fetches the new ones (below). It offers only the current pool: the seven maps
+  played most recently, so last season's pool stays until the new season's maps replace it.
 
 ## If it went live
 
@@ -125,8 +125,8 @@ Problems found and fixed (in `src/dataset.py`):
 |---|---|
 | Scoring | Real time. Training takes about 20 seconds; after that, each recommendation is instant |
 | Retraining | Weekly, as in the tests: the meta shifts and new agents and maps arrive. Notebook 17 measured it: left alone from July, the model was 19.5 points behind by October; every fourth week cost 2.8 points. The app retrains on each start, so what matters is adding new games |
-| Monitoring | Each week, score last week's pro games against the most-played rule and alert if the lead shrinks. Flag any new agent or map, its blind spots |
-| Data | New matches come from vlr.gg (`fetch_vlr_matches.py`), checked against Kaggle where both have an event. Move the pinned dataset versions on deliberately, re-running `test_form.py` and `test_edge_cases.py` |
+| Monitoring | Running: each week's new games are scored against the most-played rule, in `data/weekly_log.csv`. A new agent or map is named there, and fails the tests until it has a role and an image |
+| Data | Running: every Monday the [Weekly data](.github/workflows/weekly-data.yml) workflow fetches newly finished matches of the events in `data/vlr_events.csv` from vlr.gg, checks every row, runs `test_form.py` and `test_edge_cases.py`, and commits. Streamlit Cloud redeploys on the commit. Any failure saves nothing, and GitHub emails it |
 
 ## Run it
 
