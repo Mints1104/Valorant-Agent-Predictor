@@ -1,18 +1,29 @@
 # The data
 
-The raw files download through `kagglehub` and are cached on your
-machine. The versions are pinned, so after the first download everything works offline.
+**The files the code reads are saved in this folder**, so nothing needs downloading: the app,
+the tests and the notebooks after 01 run straight from a fresh clone.
 
-## Downloading
+## Saved from Kaggle (`kaggle_v47/`, `kaggle_dates_*.csv`)
 
-All three datasets are public, so no Kaggle account or token is needed. Run
-`python test_data_pull.py` to download them (about 31 MB) and check they load.
+Every result was computed on version 47 of the main dataset. **Kaggle deleted version 47 in
+November 2026**, so a fresh download failed and the live app went down. Version 50, the one
+left, is not a drop-in replacement: it renames some 2024 teams, has an extra 2025 row that
+breaks a join, and adds Stage 2 and Champions 2026 without dates.
+
+[`snapshot_kaggle.py`](../snapshot_kaggle.py) saved, from a machine that still had version 47
+cached, the five files per season that the code reads (2.8 MB, gzipped), and the parsed 2024
+and 2025 dates from the two smaller datasets, which could go the same way. `load_primary` and
+`load_match_dates` read these first and fall back to Kaggle. Read back, every file, both date
+tables, all three seasons' map tables and player form were checked identical to version 47.
+The main dataset is under the MIT licence, by Ryan Luong.
+
+Notebook 01, a first look at all 21 raw files, still needs version 47 from a Kaggle cache.
 
 ## The datasets
 
 | Dataset | Version | Gives us |
 |---|---|---|
-| [`ryanluong1/valorant-champion-tour-2021-2023-data`](https://www.kaggle.com/datasets/ryanluong1/valorant-champion-tour-2021-2023-data) | 47 | Results, line-ups, map picks and player stats for 2021–2026 (the name was never updated). No dates |
+| [`ryanluong1/valorant-champion-tour-2021-2023-data`](https://www.kaggle.com/datasets/ryanluong1/valorant-champion-tour-2021-2023-data) | 47 (deleted by Kaggle; saved here) | Results, line-ups, map picks and player stats for 2021–2026 (the name was never updated). No dates |
 | [`piyush86kumar/valorant-vct-2025-all-events`](https://www.kaggle.com/datasets/piyush86kumar/valorant-vct-2025-all-events) | 1 | 2025 match dates |
 | [`piyush86kumar/valorant-champions-tour-2024-all-events`](https://www.kaggle.com/datasets/piyush86kumar/valorant-champions-tour-2024-all-events) | 3 | 2024 match dates |
 

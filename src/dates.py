@@ -52,12 +52,20 @@ def _date_source(season: str) -> str:
     raise ValueError(msg)
 
 
-def load_match_dates(season: str = "vct_2025") -> pd.DataFrame:
+def snapshot_path(season: str) -> Path:
+    """Where snapshot_kaggle.py saved this season's parsed dates, in case Kaggle drops them."""
+    return _VLR_DATES / f"kaggle_dates_{season}.csv"
+
+
+def load_match_dates(season: str = "vct_2025", use_snapshot: bool = True) -> pd.DataFrame:
     """Return one row per match: match_id, match_date, match_datetime, event.
 
     Sort by (match_datetime, match_id) for a stable chronological order --
     concurrent matches share a timestamp, so match_id breaks those ties.
     """
+    if use_snapshot and snapshot_path(season).exists():
+        return pd.read_csv(snapshot_path(season), parse_dates=["match_date", "match_datetime"])
+
     if season in _FROM_VLR:
         dates = pd.read_csv(_VLR_DATES / f"vlr_dates_{season}.csv",
                             parse_dates=["match_date", "match_datetime"])

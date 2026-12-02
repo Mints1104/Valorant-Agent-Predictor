@@ -4,7 +4,9 @@ project datasets. Run with the venv's Python:
 
     .venv\\Scripts\\python.exe test_data_pull.py
 
-Requires a Kaggle API token at ~/.kaggle/access_token -- see data/README.md.
+No Kaggle account is needed: all are public. The project no longer needs this to run: the
+files it reads are saved in data/ (see data/README.md), because Kaggle deleted version 47 of
+the main dataset in November 2026. This checks the two date datasets are still there.
 """
 
 import kagglehub
@@ -20,11 +22,6 @@ DATASETS = [
         "name": "VCT 2024 All Events (dates for 2024)",
         "slug": "piyush86kumar/valorant-champions-tour-2024-all-events/versions/3",
         "file_path": "Champions Tour 2024 Americas Kickoff_csvs/matches.csv",
-    },
-    {
-        "name": "VCT 2021-2026 Data",
-        "slug": "ryanluong1/valorant-champion-tour-2021-2023-data/versions/47",
-        "file_path": "vct_2025/agents/teams_picked_agents.csv",
     },
 ]
 

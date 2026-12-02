@@ -79,7 +79,7 @@ were measured across every agent, so they don't cover a shortened list.
 
 | Source | Used for |
 |---|---|
-| [VCT 2021–2026](https://www.kaggle.com/datasets/ryanluong1/valorant-champion-tour-2021-2023-data) (Kaggle, version 47) | Results, line-ups, map picks. No dates |
+| [VCT 2021–2026](https://www.kaggle.com/datasets/ryanluong1/valorant-champion-tour-2021-2023-data) (Kaggle, version 47, MIT licence) | Results, line-ups, map picks. No dates. Kaggle has since deleted version 47, so the files used are saved in `data/kaggle_v47/` |
 | [VCT 2025, all events](https://www.kaggle.com/datasets/piyush86kumar/valorant-vct-2025-all-events) (version 1) | 2025 match dates |
 | [VCT 2024, all events](https://www.kaggle.com/datasets/piyush86kumar/valorant-champions-tour-2024-all-events) (version 3) | 2024 match dates |
 | vlr.gg, read by [`fetch_vlr_dates.py`](fetch_vlr_dates.py) | 2026 match dates (504 of 504 matched on 2025) |
@@ -135,7 +135,6 @@ python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements-dev.txt   # or requirements.txt for just the app and tests
 python -m ipykernel install --user --name valorant-capstone   # the kernel the notebooks use
-python test_data_pull.py    # downloads the three public datasets; no Kaggle account needed
 python test_form.py         # proves player form only looks backwards
 python test_edge_cases.py   # feeds the pipeline awkward inputs; each must be handled
 streamlit run streamlit_app.py
@@ -145,9 +144,8 @@ The app has three pages: the recommender, with the past pro games behind each su
 an optional list of the agents you can play, and a warning if the line-up lacks a role pros
 nearly always run (every pro line-up since 2024 had a controller); how the meta moved, month
 by month; and "Do agents matter?", a win predictor that shows agent picks don't predict the
-winner. Dataset versions are pinned and
-the agent icons and map backgrounds are stored in `assets/` (fetched once by `fetch_icons.py`), so after
-the first download everything runs offline.
+winner. The data it needs is saved in `data/` and the agent icons and map backgrounds in
+`assets/` (fetched once by `fetch_icons.py`), so it runs offline from a fresh clone.
 
 This project was created under Riot Games' "Legal Jibber Jabber" policy using assets owned by
 Riot Games. Riot Games does not endorse or sponsor this project.

@@ -1,0 +1,437 @@
+match_id,match_date,match_datetime,event,stage,week
+295605,2024-02-17,2024-02-17 03:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Opening (A)
+295606,2024-02-17,2024-02-17 06:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Opening (A)
+296735,2024-02-17,2024-02-17 11:30:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Opening (A)
+296745,2024-02-17,2024-02-17 19:15:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Opening (C)
+295610,2024-02-18,2024-02-18 03:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Opening (B)
+295611,2024-02-18,2024-02-18 06:05:00,Champions Tour 2024 Americas Kickoff,Group Stage,Opening (B)
+296730,2024-02-18,2024-02-18 11:30:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Opening (A)
+296731,2024-02-18,2024-02-18 14:00:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Opening (B)
+296736,2024-02-18,2024-02-18 16:00:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Opening (B)
+295615,2024-02-19,2024-02-19 03:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Opening (C)
+296747,2024-02-19,2024-02-19 11:30:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Winner's (C)
+296738,2024-02-19,2024-02-19 14:45:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Elimination (A)
+296737,2024-02-19,2024-02-19 18:30:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Winner's (A)
+295608,2024-02-20,2024-02-20 03:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Elimination (A)
+295613,2024-02-20,2024-02-20 06:15:00,Champions Tour 2024 Americas Kickoff,Group Stage,Elimination (B)
+296733,2024-02-20,2024-02-20 13:30:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Elimination (B)
+296732,2024-02-20,2024-02-20 15:50:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Winner's (B)
+297401,2024-02-20,2024-02-20 21:30:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Opening (A)
+297402,2024-02-21,2024-02-21 00:05:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Opening (A)
+296749,2024-02-21,2024-02-21 11:30:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Decider (C)
+296734,2024-02-21,2024-02-21 15:00:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Decider (B)
+296739,2024-02-21,2024-02-21 17:45:00,Champions Tour 2024 Pacific Kickoff,Group Stage,Decider (A)
+297406,2024-02-21,2024-02-21 18:30:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Opening (B)
+297407,2024-02-21,2024-02-21 21:30:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Opening (B)
+297412,2024-02-22,2024-02-22 00:15:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Opening (C)
+297254,2024-02-22,2024-02-22 11:30:00,Champions Tour 2024 Pacific Kickoff,Play-Ins,Play-ins
+298687,2024-02-22,2024-02-22 14:30:00,Champions Tour 2024 China Kickoff,Group Stage,Opening (A)
+297253,2024-02-22,2024-02-22 14:50:00,Champions Tour 2024 Pacific Kickoff,Play-Ins,Play-ins
+298688,2024-02-22,2024-02-22 16:35:00,Champions Tour 2024 China Kickoff,Group Stage,Opening (A)
+297255,2024-02-22,2024-02-22 17:00:00,Champions Tour 2024 Pacific Kickoff,Play-Ins,Play-ins
+297403,2024-02-22,2024-02-22 21:30:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Winner's (A)
+297404,2024-02-22,2024-02-22 23:40:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Elimination (A)
+298692,2024-02-23,2024-02-23 12:30:00,Champions Tour 2024 China Kickoff,Group Stage,Opening (B)
+298693,2024-02-23,2024-02-23 15:25:00,Champions Tour 2024 China Kickoff,Group Stage,Opening (B)
+298697,2024-02-23,2024-02-23 17:35:00,Champions Tour 2024 China Kickoff,Group Stage,Opening (C)
+297408,2024-02-23,2024-02-23 18:30:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Winner's (B)
+297409,2024-02-23,2024-02-23 20:40:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Elimination (B)
+297414,2024-02-23,2024-02-23 22:50:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Winner's (C)
+295607,2024-02-24,2024-02-24 03:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Winner's (A)
+295612,2024-02-24,2024-02-24 05:55:00,Champions Tour 2024 Americas Kickoff,Group Stage,Winner's (B)
+297256,2024-02-24,2024-02-24 13:30:00,Champions Tour 2024 Pacific Kickoff,Playoffs,Semifinals
+298690,2024-02-24,2024-02-24 14:30:00,Champions Tour 2024 China Kickoff,Group Stage,Elimination (A)
+297257,2024-02-24,2024-02-24 15:55:00,Champions Tour 2024 Pacific Kickoff,Playoffs,Semifinals
+298695,2024-02-24,2024-02-24 16:55:00,Champions Tour 2024 China Kickoff,Group Stage,Elimination (B)
+295617,2024-02-25,2024-02-25 03:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Winner's (C)
+298689,2024-02-25,2024-02-25 12:30:00,Champions Tour 2024 China Kickoff,Group Stage,Winner's (A)
+297258,2024-02-25,2024-02-25 13:30:00,Champions Tour 2024 Pacific Kickoff,Playoffs,Grand Final
+298694,2024-02-25,2024-02-25 16:00:00,Champions Tour 2024 China Kickoff,Group Stage,Winner's (B)
+297416,2024-02-25,2024-02-25 18:35:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Decider (C)
+298698,2024-02-25,2024-02-25 19:30:00,Champions Tour 2024 China Kickoff,Group Stage,Winner's (C)
+297405,2024-02-25,2024-02-25 21:45:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Decider (A)
+297410,2024-02-26,2024-02-26 01:15:00,Champions Tour 2024 EMEA Kickoff,Group Stage,Decider (B)
+295609,2024-02-26,2024-02-26 01:30:00,Champions Tour 2024 Americas Kickoff,Group Stage,Decider (A)
+295614,2024-02-26,2024-02-26 04:10:00,Champions Tour 2024 Americas Kickoff,Group Stage,Decider (B)
+295619,2024-02-26,2024-02-26 07:25:00,Champions Tour 2024 Americas Kickoff,Group Stage,Decider (C)
+298691,2024-02-26,2024-02-26 12:30:00,Champions Tour 2024 China Kickoff,Group Stage,Decider (A)
+298696,2024-02-26,2024-02-26 14:35:00,Champions Tour 2024 China Kickoff,Group Stage,Decider (B)
+298699,2024-02-26,2024-02-26 18:10:00,Champions Tour 2024 China Kickoff,Group Stage,Decider (C)
+307567,2024-02-26,2024-02-26 18:30:00,Champions Tour 2024 EMEA Kickoff,Play-In Stage,Play-ins
+307565,2024-02-26,2024-02-26 21:15:00,Champions Tour 2024 EMEA Kickoff,Play-In Stage,Play-ins
+307564,2024-02-26,2024-02-26 23:15:00,Champions Tour 2024 EMEA Kickoff,Play-In Stage,Play-ins
+307572,2024-02-27,2024-02-27 01:30:00,Champions Tour 2024 Americas Kickoff,Play-Ins,Play-ins
+307573,2024-02-27,2024-02-27 03:40:00,Champions Tour 2024 Americas Kickoff,Play-Ins,Play-ins
+307574,2024-02-27,2024-02-27 07:25:00,Champions Tour 2024 Americas Kickoff,Play-Ins,Play-ins
+298830,2024-02-27,2024-02-27 12:30:00,Champions Tour 2024 China Kickoff,Play-Ins,Round-Robin
+298831,2024-02-27,2024-02-27 16:05:00,Champions Tour 2024 China Kickoff,Play-Ins,Round-Robin
+298832,2024-02-27,2024-02-27 18:05:00,Champions Tour 2024 China Kickoff,Play-Ins,Round-Robin
+303093,2024-02-29,2024-02-29 21:30:00,Champions Tour 2024 EMEA Kickoff,Playoffs,Semifinals
+303094,2024-02-29,2024-02-29 23:50:00,Champions Tour 2024 EMEA Kickoff,Playoffs,Semifinals
+298833,2024-03-01,2024-03-01 14:30:00,Champions Tour 2024 China Kickoff,Playoffs,Semifinals
+298834,2024-03-01,2024-03-01 16:45:00,Champions Tour 2024 China Kickoff,Playoffs,Semifinals
+303095,2024-03-01,2024-03-01 21:30:00,Champions Tour 2024 EMEA Kickoff,Playoffs,Grand Final
+298835,2024-03-02,2024-03-02 14:30:00,Champions Tour 2024 China Kickoff,Playoffs,Grand Final
+303087,2024-03-03,2024-03-03 03:30:00,Champions Tour 2024 Americas Kickoff,Playoffs,Semifinals
+303088,2024-03-03,2024-03-03 06:30:00,Champions Tour 2024 Americas Kickoff,Playoffs,Semifinals
+303086,2024-03-04,2024-03-04 03:30:00,Champions Tour 2024 Americas Kickoff,Playoffs,Grand Final
+312765,2024-03-14,2024-03-14 20:30:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 1
+312766,2024-03-14,2024-03-14 22:55:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 1
+312767,2024-03-15,2024-03-15 20:30:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 1
+312768,2024-03-15,2024-03-15 23:45:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 1
+312798,2024-03-16,2024-03-16 20:30:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 2
+312797,2024-03-16,2024-03-16 22:55:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 2
+312800,2024-03-17,2024-03-17 20:30:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 2
+312799,2024-03-17,2024-03-17 22:50:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 2
+312803,2024-03-18,2024-03-18 20:30:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 3
+312802,2024-03-18,2024-03-18 22:25:00,Champions Tour 2024 Masters Madrid,Swiss Stage,Round 3
+312777,2024-03-21,2024-03-21 20:30:00,Champions Tour 2024 Masters Madrid,Playoffs,Upper Semifinals
+312776,2024-03-21,2024-03-21 22:40:00,Champions Tour 2024 Masters Madrid,Playoffs,Upper Semifinals
+312778,2024-03-22,2024-03-22 20:30:00,Champions Tour 2024 Masters Madrid,Playoffs,Upper Final
+312780,2024-03-22,2024-03-22 23:25:00,Champions Tour 2024 Masters Madrid,Playoffs,Lower Round 1
+312781,2024-03-23,2024-03-23 20:30:00,Champions Tour 2024 Masters Madrid,Playoffs,Lower Final
+321373,2024-03-24,2024-03-24 20:30:00,Champions Tour 2024 Masters Madrid,,Showmatch
+312779,2024-03-24,2024-03-24 21:45:00,Champions Tour 2024 Masters Madrid,Playoffs,Grand Final
+318911,2024-04-03,2024-04-03 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 1
+318913,2024-04-03,2024-04-03 22:35:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 1
+318914,2024-04-04,2024-04-04 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 1
+318915,2024-04-04,2024-04-04 22:40:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 1
+319765,2024-04-05,2024-04-05 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 1
+319766,2024-04-05,2024-04-05 17:40:00,Champions Tour 2024 China Stage 1,Regular Season,Week 1
+318916,2024-04-05,2024-04-05 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 1
+318917,2024-04-05,2024-04-05 22:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 1
+314301,2024-04-06,2024-04-06 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+319767,2024-04-06,2024-04-06 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 1
+314302,2024-04-06,2024-04-06 16:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+319768,2024-04-06,2024-04-06 18:15:00,Champions Tour 2024 China Stage 1,Regular Season,Week 1
+314622,2024-04-07,2024-04-07 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 1
+314623,2024-04-07,2024-04-07 06:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 1
+314303,2024-04-07,2024-04-07 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+319769,2024-04-07,2024-04-07 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 1
+314304,2024-04-07,2024-04-07 16:45:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+319770,2024-04-07,2024-04-07 16:45:00,Champions Tour 2024 China Stage 1,Regular Season,Week 1
+314624,2024-04-08,2024-04-08 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 1
+314625,2024-04-08,2024-04-08 04:40:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 1
+314305,2024-04-08,2024-04-08 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+314306,2024-04-08,2024-04-08 16:50:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+314626,2024-04-09,2024-04-09 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 1
+314307,2024-04-09,2024-04-09 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+314308,2024-04-09,2024-04-09 15:40:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 1
+318918,2024-04-10,2024-04-10 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 2
+318919,2024-04-10,2024-04-10 23:40:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 2
+318920,2024-04-11,2024-04-11 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 2
+318921,2024-04-11,2024-04-11 23:50:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 2
+319771,2024-04-12,2024-04-12 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 2
+319772,2024-04-12,2024-04-12 17:45:00,Champions Tour 2024 China Stage 1,Regular Season,Week 2
+318922,2024-04-12,2024-04-12 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 2
+318923,2024-04-12,2024-04-12 23:15:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 2
+314309,2024-04-13,2024-04-13 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+319773,2024-04-13,2024-04-13 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 2
+314310,2024-04-13,2024-04-13 16:40:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+319774,2024-04-13,2024-04-13 17:15:00,Champions Tour 2024 China Stage 1,Regular Season,Week 2
+314628,2024-04-14,2024-04-14 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 2
+314629,2024-04-14,2024-04-14 04:55:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 2
+314311,2024-04-14,2024-04-14 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+319775,2024-04-14,2024-04-14 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 2
+314312,2024-04-14,2024-04-14 16:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+319776,2024-04-14,2024-04-14 17:20:00,Champions Tour 2024 China Stage 1,Regular Season,Week 2
+314630,2024-04-15,2024-04-15 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 2
+314631,2024-04-15,2024-04-15 04:50:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 2
+314313,2024-04-15,2024-04-15 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+314314,2024-04-15,2024-04-15 15:40:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+314632,2024-04-16,2024-04-16 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 2
+314315,2024-04-16,2024-04-16 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+314316,2024-04-16,2024-04-16 15:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 2
+318924,2024-04-17,2024-04-17 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 3
+318925,2024-04-17,2024-04-17 22:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 3
+318926,2024-04-18,2024-04-18 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 3
+318927,2024-04-18,2024-04-18 22:45:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 3
+319777,2024-04-19,2024-04-19 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 3
+319778,2024-04-19,2024-04-19 16:55:00,Champions Tour 2024 China Stage 1,Regular Season,Week 3
+318928,2024-04-19,2024-04-19 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 3
+318929,2024-04-20,2024-04-20 00:25:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 3
+314317,2024-04-20,2024-04-20 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+319779,2024-04-20,2024-04-20 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 3
+314318,2024-04-20,2024-04-20 16:45:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+319780,2024-04-20,2024-04-20 17:10:00,Champions Tour 2024 China Stage 1,Regular Season,Week 3
+314634,2024-04-21,2024-04-21 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314635,2024-04-21,2024-04-21 05:00:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314319,2024-04-21,2024-04-21 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+319781,2024-04-21,2024-04-21 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 3
+314320,2024-04-21,2024-04-21 16:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+319782,2024-04-21,2024-04-21 18:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 3
+314636,2024-04-22,2024-04-22 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314637,2024-04-22,2024-04-22 04:45:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314321,2024-04-22,2024-04-22 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+314322,2024-04-22,2024-04-22 15:45:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+314638,2024-04-23,2024-04-23 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314639,2024-04-23,2024-04-23 04:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314323,2024-04-23,2024-04-23 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+314324,2024-04-23,2024-04-23 16:20:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 3
+314640,2024-04-24,2024-04-24 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314641,2024-04-24,2024-04-24 06:00:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+318930,2024-04-24,2024-04-24 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 4
+318931,2024-04-24,2024-04-24 22:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 4
+314642,2024-04-25,2024-04-25 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+314643,2024-04-25,2024-04-25 05:45:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 3
+318932,2024-04-25,2024-04-25 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 4
+318933,2024-04-25,2024-04-25 23:00:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 4
+319783,2024-04-26,2024-04-26 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 4
+319784,2024-04-26,2024-04-26 17:35:00,Champions Tour 2024 China Stage 1,Regular Season,Week 4
+318934,2024-04-26,2024-04-26 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 4
+318935,2024-04-26,2024-04-26 23:40:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 4
+314325,2024-04-27,2024-04-27 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 4
+319785,2024-04-27,2024-04-27 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 4
+314326,2024-04-27,2024-04-27 15:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 4
+319786,2024-04-27,2024-04-27 18:00:00,Champions Tour 2024 China Stage 1,Regular Season,Week 4
+314644,2024-04-28,2024-04-28 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 4
+314645,2024-04-28,2024-04-28 04:35:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 4
+314327,2024-04-28,2024-04-28 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 4
+319787,2024-04-28,2024-04-28 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 4
+314328,2024-04-28,2024-04-28 16:40:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 4
+319788,2024-04-28,2024-04-28 18:10:00,Champions Tour 2024 China Stage 1,Regular Season,Week 4
+314646,2024-04-29,2024-04-29 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 4
+314647,2024-04-29,2024-04-29 05:25:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 4
+314329,2024-04-29,2024-04-29 13:30:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 4
+314330,2024-04-29,2024-04-29 15:35:00,Champions Tour 2024 Pacific Stage 1,Regular Season,Week 4
+314648,2024-04-30,2024-04-30 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 4
+318936,2024-05-01,2024-05-01 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 5
+318937,2024-05-01,2024-05-01 22:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 5
+319789,2024-05-02,2024-05-02 16:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 5
+318938,2024-05-02,2024-05-02 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 5
+318939,2024-05-02,2024-05-02 23:25:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 5
+329907,2024-05-03,2024-05-03 13:30:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Knockout Round
+329908,2024-05-03,2024-05-03 15:40:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Knockout Round
+319790,2024-05-03,2024-05-03 16:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 5
+318940,2024-05-03,2024-05-03 20:30:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 5
+318941,2024-05-03,2024-05-03 22:20:00,Champions Tour 2024 EMEA Stage 1,Regular Season,Week 5
+314650,2024-05-04,2024-05-04 05:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 5
+329909,2024-05-04,2024-05-04 13:30:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Upper Semifinals
+319791,2024-05-04,2024-05-04 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 5
+329910,2024-05-04,2024-05-04 16:40:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Upper Semifinals
+319792,2024-05-04,2024-05-04 17:00:00,Champions Tour 2024 China Stage 1,Regular Season,Week 5
+314651,2024-05-05,2024-05-05 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 5
+314652,2024-05-05,2024-05-05 04:50:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 5
+329912,2024-05-05,2024-05-05 13:30:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Upper Final
+319793,2024-05-05,2024-05-05 14:30:00,Champions Tour 2024 China Stage 1,Regular Season,Week 5
+329911,2024-05-05,2024-05-05 15:30:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Lower Round 1
+319794,2024-05-05,2024-05-05 16:35:00,Champions Tour 2024 China Stage 1,Regular Season,Week 5
+314653,2024-05-06,2024-05-06 02:30:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 5
+314654,2024-05-06,2024-05-06 05:05:00,Champions Tour 2024 Americas Stage 1,Regular Season,Week 5
+342356,2024-05-08,2024-05-08 14:30:00,Champions Tour 2024 China Stage 1,Playoffs,Knockout Round
+342357,2024-05-08,2024-05-08 16:45:00,Champions Tour 2024 China Stage 1,Playoffs,Knockout Round
+341816,2024-05-08,2024-05-08 20:30:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Knockout Round
+341817,2024-05-08,2024-05-08 23:50:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Knockout Round
+337407,2024-05-09,2024-05-09 02:30:00,Champions Tour 2024 Americas Stage 1,Playoffs,Knockout Round
+337408,2024-05-09,2024-05-09 04:55:00,Champions Tour 2024 Americas Stage 1,Playoffs,Knockout Round
+342358,2024-05-09,2024-05-09 14:30:00,Champions Tour 2024 China Stage 1,Playoffs,Upper Semifinals
+342359,2024-05-09,2024-05-09 17:00:00,Champions Tour 2024 China Stage 1,Playoffs,Upper Semifinals
+341818,2024-05-09,2024-05-09 20:30:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Upper Semifinals
+341819,2024-05-09,2024-05-09 23:00:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Upper Semifinals
+337409,2024-05-10,2024-05-10 02:30:00,Champions Tour 2024 Americas Stage 1,Playoffs,Upper Semifinals
+337410,2024-05-10,2024-05-10 04:35:00,Champions Tour 2024 Americas Stage 1,Playoffs,Upper Semifinals
+342360,2024-05-10,2024-05-10 14:30:00,Champions Tour 2024 China Stage 1,Playoffs,Upper Final
+342361,2024-05-10,2024-05-10 17:15:00,Champions Tour 2024 China Stage 1,Playoffs,Lower Round 1
+341820,2024-05-10,2024-05-10 20:30:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Upper Final
+341822,2024-05-10,2024-05-10 23:00:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Lower Round 1
+337411,2024-05-11,2024-05-11 02:30:00,Champions Tour 2024 Americas Stage 1,Playoffs,Upper Final
+337413,2024-05-11,2024-05-11 05:30:00,Champions Tour 2024 Americas Stage 1,Playoffs,Lower Round 1
+329913,2024-05-11,2024-05-11 13:30:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Lower Final
+342362,2024-05-11,2024-05-11 14:30:00,Champions Tour 2024 China Stage 1,Playoffs,Lower Final
+341823,2024-05-11,2024-05-11 20:30:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Lower Final
+337414,2024-05-12,2024-05-12 02:30:00,Champions Tour 2024 Americas Stage 1,Playoffs,Lower Final
+329914,2024-05-12,2024-05-12 13:30:00,Champions Tour 2024 Pacific Stage 1,Playoffs,Grand Final
+342363,2024-05-12,2024-05-12 14:30:00,Champions Tour 2024 China Stage 1,Playoffs,Grand Final
+341821,2024-05-12,2024-05-12 20:30:00,Champions Tour 2024 EMEA Stage 1,Playoffs,Grand Final
+337412,2024-05-13,2024-05-13 02:30:00,Champions Tour 2024 Americas Stage 1,Playoffs,Grand Final
+348063,2024-05-23,2024-05-23 13:30:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 1
+348061,2024-05-23,2024-05-23 16:40:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 1
+348064,2024-05-24,2024-05-24 13:30:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 1
+348059,2024-05-24,2024-05-24 16:30:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 1
+348458,2024-05-25,2024-05-25 13:30:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 2
+348457,2024-05-25,2024-05-25 17:10:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 2
+348459,2024-05-26,2024-05-26 13:30:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 2
+348460,2024-05-26,2024-05-26 15:40:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 2
+348462,2024-05-27,2024-05-27 13:30:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 3
+348461,2024-05-27,2024-05-27 17:05:00,Champions Tour 2024 Masters Shanghai,Swiss Stage,Round 3
+348465,2024-05-30,2024-05-30 13:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Quarterfinals
+348466,2024-05-30,2024-05-30 15:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Quarterfinals
+348463,2024-05-31,2024-05-31 13:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Quarterfinals
+348464,2024-05-31,2024-05-31 16:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Quarterfinals
+348468,2024-06-01,2024-06-01 13:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Lower Round 1
+348467,2024-06-01,2024-06-01 16:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Lower Round 1
+348470,2024-06-02,2024-06-02 13:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Semifinals
+348469,2024-06-02,2024-06-02 15:45:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Semifinals
+348471,2024-06-03,2024-06-03 13:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Lower Round 2
+348472,2024-06-03,2024-06-03 16:40:00,Champions Tour 2024 Masters Shanghai,Playoffs,Lower Round 2
+348473,2024-06-07,2024-06-07 12:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Upper Final
+348474,2024-06-07,2024-06-07 14:55:00,Champions Tour 2024 Masters Shanghai,Playoffs,Lower Round 3
+348475,2024-06-08,2024-06-08 12:30:00,Champions Tour 2024 Masters Shanghai,Playoffs,Lower Final
+359463,2024-06-09,2024-06-09 12:30:00,Champions Tour 2024 Masters Shanghai,,Showmatch
+348476,2024-06-09,2024-06-09 13:45:00,Champions Tour 2024 Masters Shanghai,Playoffs,Grand Final
+314340,2024-06-15,2024-06-15 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 1
+314341,2024-06-15,2024-06-15 16:10:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 1
+359603,2024-06-15,2024-06-15 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 1
+314342,2024-06-16,2024-06-16 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 1
+359604,2024-06-16,2024-06-16 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 1
+359605,2024-06-16,2024-06-16 16:35:00,Champions Tour 2024 China Stage 2,Regular Season,Week 1
+314343,2024-06-16,2024-06-16 17:00:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 1
+314344,2024-06-17,2024-06-17 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 1
+314345,2024-06-17,2024-06-17 16:05:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 1
+353153,2024-06-18,2024-06-18 23:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+353154,2024-06-19,2024-06-19 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+353155,2024-06-20,2024-06-20 01:00:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+353157,2024-06-20,2024-06-20 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+353156,2024-06-21,2024-06-21 00:40:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+359606,2024-06-21,2024-06-21 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 2
+359607,2024-06-21,2024-06-21 17:45:00,Champions Tour 2024 China Stage 2,Regular Season,Week 2
+353159,2024-06-21,2024-06-21 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+353158,2024-06-21,2024-06-21 23:20:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 1
+314346,2024-06-22,2024-06-22 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 2
+359608,2024-06-22,2024-06-22 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 2
+359609,2024-06-22,2024-06-22 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 2
+314347,2024-06-22,2024-06-22 17:20:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 2
+353177,2024-06-23,2024-06-23 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 1
+353178,2024-06-23,2024-06-23 04:45:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 1
+314348,2024-06-23,2024-06-23 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 2
+359610,2024-06-23,2024-06-23 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 2
+314349,2024-06-23,2024-06-23 15:35:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 2
+359611,2024-06-23,2024-06-23 17:35:00,Champions Tour 2024 China Stage 2,Regular Season,Week 2
+353179,2024-06-24,2024-06-24 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 1
+353180,2024-06-24,2024-06-24 05:15:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 1
+314350,2024-06-24,2024-06-24 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 2
+314351,2024-06-24,2024-06-24 15:50:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 2
+353181,2024-06-25,2024-06-25 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 1
+353202,2024-06-25,2024-06-25 23:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+359612,2024-06-26,2024-06-26 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+353161,2024-06-26,2024-06-26 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+353160,2024-06-26,2024-06-26 23:45:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+359613,2024-06-27,2024-06-27 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+353162,2024-06-27,2024-06-27 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+353163,2024-06-27,2024-06-27 23:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+359614,2024-06-28,2024-06-28 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+359615,2024-06-28,2024-06-28 17:05:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+353164,2024-06-28,2024-06-28 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+353165,2024-06-29,2024-06-29 00:00:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 2
+314352,2024-06-29,2024-06-29 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 3
+359616,2024-06-29,2024-06-29 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+314353,2024-06-29,2024-06-29 15:40:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 3
+359617,2024-06-29,2024-06-29 18:00:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+353182,2024-06-30,2024-06-30 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+353183,2024-06-30,2024-06-30 04:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+314354,2024-06-30,2024-06-30 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 3
+359618,2024-06-30,2024-06-30 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+314355,2024-06-30,2024-06-30 16:45:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 3
+359619,2024-06-30,2024-06-30 16:50:00,Champions Tour 2024 China Stage 2,Regular Season,Week 3
+353184,2024-07-01,2024-07-01 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+353185,2024-07-01,2024-07-01 05:50:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+314356,2024-07-01,2024-07-01 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 3
+314357,2024-07-01,2024-07-01 15:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 3
+353186,2024-07-02,2024-07-02 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+353187,2024-07-02,2024-07-02 04:55:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+353188,2024-07-03,2024-07-03 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+353189,2024-07-03,2024-07-03 04:45:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+359621,2024-07-03,2024-07-03 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+353166,2024-07-03,2024-07-03 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 3
+353167,2024-07-04,2024-07-04 00:55:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 3
+353190,2024-07-04,2024-07-04 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+353191,2024-07-04,2024-07-04 04:35:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 2
+359622,2024-07-04,2024-07-04 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+353168,2024-07-04,2024-07-04 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 3
+353169,2024-07-04,2024-07-04 23:35:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 3
+314358,2024-07-05,2024-07-05 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+359623,2024-07-05,2024-07-05 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+314359,2024-07-05,2024-07-05 16:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+359624,2024-07-05,2024-07-05 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+353170,2024-07-05,2024-07-05 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 3
+353171,2024-07-06,2024-07-06 00:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 3
+314360,2024-07-06,2024-07-06 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+359625,2024-07-06,2024-07-06 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+314361,2024-07-06,2024-07-06 16:15:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+359626,2024-07-06,2024-07-06 17:50:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+353192,2024-07-07,2024-07-07 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 3
+353193,2024-07-07,2024-07-07 06:05:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 3
+314362,2024-07-07,2024-07-07 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+359627,2024-07-07,2024-07-07 14:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+314363,2024-07-07,2024-07-07 16:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+359628,2024-07-07,2024-07-07 16:30:00,Champions Tour 2024 China Stage 2,Regular Season,Week 4
+353194,2024-07-08,2024-07-08 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 3
+353195,2024-07-08,2024-07-08 04:45:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 3
+314364,2024-07-08,2024-07-08 13:30:00,Champions Tour 2024 Pacific Stage 2,Regular Season,Week 4
+353196,2024-07-09,2024-07-09 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 3
+353172,2024-07-09,2024-07-09 23:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 4
+353173,2024-07-10,2024-07-10 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 4
+353174,2024-07-11,2024-07-11 00:50:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 4
+353175,2024-07-11,2024-07-11 21:30:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 4
+353203,2024-07-12,2024-07-12 00:40:00,Champions Tour 2024 EMEA Stage 2,Regular Season,Week 4
+365316,2024-07-12,2024-07-12 13:30:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Knockout Round
+365317,2024-07-12,2024-07-12 15:45:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Knockout Round
+353197,2024-07-13,2024-07-13 05:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 4
+365318,2024-07-13,2024-07-13 13:30:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Upper Semifinals
+365319,2024-07-13,2024-07-13 15:35:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Upper Semifinals
+353198,2024-07-14,2024-07-14 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 4
+353199,2024-07-14,2024-07-14 04:40:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 4
+365320,2024-07-14,2024-07-14 13:30:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Upper Final
+365322,2024-07-14,2024-07-14 16:45:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Lower Round 1
+353200,2024-07-15,2024-07-15 02:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 4
+353201,2024-07-15,2024-07-15 05:30:00,Champions Tour 2024 Americas Stage 2,Regular Season,Week 4
+371278,2024-07-15,2024-07-15 21:30:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Knockout Round
+371279,2024-07-16,2024-07-16 00:20:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Knockout Round
+370723,2024-07-16,2024-07-16 13:30:00,Champions Tour 2024 China Stage 2,Playoffs,Knockout Round
+370722,2024-07-16,2024-07-16 15:55:00,Champions Tour 2024 China Stage 2,Playoffs,Knockout Round
+371280,2024-07-16,2024-07-16 21:30:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Upper Semifinals
+371281,2024-07-17,2024-07-17 01:15:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Upper Semifinals
+370725,2024-07-17,2024-07-17 13:30:00,Champions Tour 2024 China Stage 2,Playoffs,Upper Semifinals
+370724,2024-07-17,2024-07-17 15:40:00,Champions Tour 2024 China Stage 2,Playoffs,Upper Semifinals
+371282,2024-07-17,2024-07-17 21:30:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Upper Final
+371284,2024-07-17,2024-07-17 23:45:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Lower Round 1
+371266,2024-07-18,2024-07-18 02:30:00,Champions Tour 2024 Americas Stage 2,Playoffs,Knockout Round
+371267,2024-07-18,2024-07-18 06:00:00,Champions Tour 2024 Americas Stage 2,Playoffs,Knockout Round
+370726,2024-07-18,2024-07-18 13:30:00,Champions Tour 2024 China Stage 2,Playoffs,Upper Final
+370728,2024-07-18,2024-07-18 15:20:00,Champions Tour 2024 China Stage 2,Playoffs,Lower Round 1
+371268,2024-07-19,2024-07-19 02:30:00,Champions Tour 2024 Americas Stage 2,Playoffs,Upper Semifinals
+371269,2024-07-19,2024-07-19 04:25:00,Champions Tour 2024 Americas Stage 2,Playoffs,Upper Semifinals
+370729,2024-07-19,2024-07-19 13:30:00,Champions Tour 2024 China Stage 2,Playoffs,Lower Final
+371285,2024-07-19,2024-07-19 21:30:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Lower Final
+371270,2024-07-20,2024-07-20 02:30:00,Champions Tour 2024 Americas Stage 2,Playoffs,Upper Final
+371272,2024-07-20,2024-07-20 04:40:00,Champions Tour 2024 Americas Stage 2,Playoffs,Lower Round 1
+365323,2024-07-20,2024-07-20 13:30:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Lower Final
+370727,2024-07-20,2024-07-20 14:00:00,Champions Tour 2024 China Stage 2,Playoffs,Grand Final
+371283,2024-07-20,2024-07-20 21:30:00,Champions Tour 2024 EMEA Stage 2,Playoffs,Grand Final
+371273,2024-07-21,2024-07-21 02:30:00,Champions Tour 2024 Americas Stage 2,Playoffs,Lower Final
+365321,2024-07-21,2024-07-21 13:30:00,Champions Tour 2024 Pacific Stage 2,Playoffs,Grand Final
+371271,2024-07-22,2024-07-22 02:30:00,Champions Tour 2024 Americas Stage 2,Playoffs,Grand Final
+378662,2024-08-01,2024-08-01 13:30:00,Valorant Champions 2024,Group Stage,Opening (B)
+378663,2024-08-01,2024-08-01 15:55:00,Valorant Champions 2024,Group Stage,Opening (B)
+378657,2024-08-02,2024-08-02 13:30:00,Valorant Champions 2024,Group Stage,Opening (A)
+378656,2024-08-02,2024-08-02 16:30:00,Valorant Champions 2024,Group Stage,Opening (A)
+378667,2024-08-03,2024-08-03 13:30:00,Valorant Champions 2024,Group Stage,Opening (C)
+378669,2024-08-03,2024-08-03 16:00:00,Valorant Champions 2024,Group Stage,Opening (C)
+378674,2024-08-04,2024-08-04 13:30:00,Valorant Champions 2024,Group Stage,Opening (D)
+378673,2024-08-04,2024-08-04 15:45:00,Valorant Champions 2024,Group Stage,Opening (D)
+378664,2024-08-06,2024-08-06 13:30:00,Valorant Champions 2024,Group Stage,Winner's (B)
+378658,2024-08-06,2024-08-06 17:05:00,Valorant Champions 2024,Group Stage,Winner's (A)
+378670,2024-08-07,2024-08-07 13:30:00,Valorant Champions 2024,Group Stage,Winner's (C)
+378675,2024-08-07,2024-08-07 16:45:00,Valorant Champions 2024,Group Stage,Winner's (D)
+378665,2024-08-08,2024-08-08 13:30:00,Valorant Champions 2024,Group Stage,Elimination (B)
+378659,2024-08-08,2024-08-08 15:40:00,Valorant Champions 2024,Group Stage,Elimination (A)
+378671,2024-08-09,2024-08-09 13:30:00,Valorant Champions 2024,Group Stage,Elimination (C)
+378676,2024-08-09,2024-08-09 15:55:00,Valorant Champions 2024,Group Stage,Elimination (D)
+378666,2024-08-10,2024-08-10 13:30:00,Valorant Champions 2024,Group Stage,Decider (B)
+378660,2024-08-10,2024-08-10 15:45:00,Valorant Champions 2024,Group Stage,Decider (A)
+378672,2024-08-11,2024-08-11 13:30:00,Valorant Champions 2024,Group Stage,Decider (C)
+378677,2024-08-11,2024-08-11 15:45:00,Valorant Champions 2024,Group Stage,Decider (D)
+378822,2024-08-14,2024-08-14 13:30:00,Valorant Champions 2024,Playoffs,Upper Quarterfinals
+378823,2024-08-14,2024-08-14 15:55:00,Valorant Champions 2024,Playoffs,Upper Quarterfinals
+378824,2024-08-15,2024-08-15 13:30:00,Valorant Champions 2024,Playoffs,Upper Quarterfinals
+378825,2024-08-15,2024-08-15 16:05:00,Valorant Champions 2024,Playoffs,Upper Quarterfinals
+378831,2024-08-16,2024-08-16 13:30:00,Valorant Champions 2024,Playoffs,Lower Round 1
+378832,2024-08-16,2024-08-16 15:20:00,Valorant Champions 2024,Playoffs,Lower Round 1
+378826,2024-08-17,2024-08-17 13:30:00,Valorant Champions 2024,Playoffs,Upper Semifinals
+378827,2024-08-17,2024-08-17 16:45:00,Valorant Champions 2024,Playoffs,Upper Semifinals
+378834,2024-08-18,2024-08-18 13:30:00,Valorant Champions 2024,Playoffs,Lower Round 2
+378833,2024-08-18,2024-08-18 16:55:00,Valorant Champions 2024,Playoffs,Lower Round 2
+378828,2024-08-23,2024-08-23 12:30:00,Valorant Champions 2024,Playoffs,Upper Final
+378835,2024-08-23,2024-08-23 16:15:00,Valorant Champions 2024,Playoffs,Lower Round 3
+378836,2024-08-24,2024-08-24 12:30:00,Valorant Champions 2024,Playoffs,Lower Final
+378829,2024-08-25,2024-08-25 12:30:00,Valorant Champions 2024,Playoffs,Grand Final

@@ -27,11 +27,6 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/kagglehub
-          key: kaggle-${{ hashFiles('src/dataset.py', 'src/dates.py', 'src/form.py') }}
-
       # The app's requirements, plus the two the scraper needs (pinned as in requirements-dev.txt).
       - run: pip install -r requirements.txt requests==2.34.2 beautifulsoup4==4.15.0
 

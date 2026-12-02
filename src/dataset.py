@@ -28,6 +28,12 @@ from dates import load_match_dates
 # the latest version on every load: that fails with no internet, and a new upload would
 # silently change the numbers.
 PRIMARY = "ryanluong1/valorant-champion-tour-2021-2023-data/versions/47"
+
+# Kaggle deleted version 47 in November 2026 (version 50 differs: renamed teams, an extra
+# 2025 row, and Stage 2 and Champions 2026 without dates). The files this code reads were
+# saved from it, gzipped, by snapshot_kaggle.py, and are read from here first. The dataset
+# is under the MIT licence.
+SNAPSHOT_DIR = Path(__file__).resolve().parent.parent / "data" / "kaggle_v47"
 SEASON = "vct_2025"
 
 # The four columns that together identify one match in this dataset.
@@ -67,8 +73,11 @@ OUTPUT_COLUMNS = {
 }
 
 
-def load_primary(path: str, season: str = SEASON) -> pd.DataFrame:
-    """Load one CSV from the main dataset. Downloads once, then reads from cache."""
+def load_primary(path: str, season: str = SEASON, use_snapshot: bool = True) -> pd.DataFrame:
+    """Load one CSV from the main dataset: the saved copy if it has one, else from Kaggle."""
+    snapshot = SNAPSHOT_DIR / season / f"{path}.gz"
+    if use_snapshot and snapshot.exists():
+        return pd.read_csv(snapshot)
     return kagglehub.dataset_load(KaggleDatasetAdapter.PANDAS, PRIMARY, f"{season}/{path}")
 
 

@@ -18,13 +18,6 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
 
-      # The datasets are public, so no Kaggle token is needed. Their versions are pinned in the
-      # code, so the cache only has to change when those files do.
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/kagglehub
-          key: kaggle-${{ hashFiles('src/dataset.py', 'src/dates.py', 'src/form.py') }}
-
       # The app's requirements, which also proves that file is enough to run it, plus the two
       # the scraper needs: its checks are tested too.
       - run: pip install -r requirements.txt requests==2.34.2 beautifulsoup4==4.15.0
