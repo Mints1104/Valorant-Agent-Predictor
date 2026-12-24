@@ -79,7 +79,11 @@ Monday at 06:00 UTC (or by hand: Actions, Weekly data, Run workflow).
   (`vlr_maps_vct_2027.csv` for 2027). Main VCT events only: Kickoffs, Stages, Masters and
   Champions, not the open qualifiers. A new event is one new line.
 - **Only finished matches are fetched**, and only ones not already saved. An event's match
-  list is always read afresh; a finished match's page never changes.
+  list is always read afresh. If a match's page isn't complete yet (a map with a score but not
+  five agents a side), the whole match is held back with a warning and tried again next week.
+- **A broken scraper fails instead of logging a quiet week.** If none of an event's saved
+  matches are still listed as finished, the page can't be read and the run stops. Finished
+  events guard the new ones this way, so leave them in `vlr_events.csv`.
 - **Every new row is checked** (`validate` in `fetch_vlr_matches.py`): five agents a side, no
   repeats, no tied scores, a date that isn't in the future. Then the project's tests run. If
   anything fails, nothing is saved, and GitHub emails the failure.

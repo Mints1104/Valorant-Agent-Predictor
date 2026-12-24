@@ -25,12 +25,14 @@ Kept up to date by `update`, which the weekly GitHub workflow runs (via weekly_u
 
 It reads the events listed in data/vlr_events.csv, asks vlr.gg afresh which of their
 matches are finished, and fetches only the ones not already saved. New rows are checked
-(`validate`) before anything is written. To follow a new event, add a line to that file:
+(`validate`) before anything is written. A match whose page isn't complete yet is held back
+whole and tried again next time, and the run fails if vlr.gg's match lists can't be read
+(`check_listing`). To follow a new event, add a line to that file:
 main VCT events only, not the open qualifiers, whose teams aren't the pros this app follows.
 """
 
 import ast
-
+import os
 import re
 import sys
 import time
@@ -62,6 +64,11 @@ COLUMNS = ["match_id", "game_id", "played_at", "event", "tournament", "stage", "
            "score_a", "score_b", "team_a_won", "patch"]
 
 
+class IncompleteMatch(ValueError):
+    """A finished match whose page doesn't have everything yet. Saving part of it would lose the
+    rest for good, since `update` never asks again for a match it has saved."""
+
+
 def page(path: str, fresh: bool = False) -> str:
     """One vlr.gg page, from the saved copy if there is one, unless `fresh` is asked for."""
     saved = PAGE_DIR / (path.strip("/").replace("/", "_").replace("?", "_") + ".html")
@@ -91,9 +98,13 @@ def agent_name(title: str) -> str:
     return re.sub(r"[^a-z]", "", title.lower())
 
 
-def match_maps(match_id: int) -> list[dict]:
-    """One row per map played in one match. Maps that weren't played are left out."""
-    soup = BeautifulSoup(page(f"/{match_id}"), "html.parser")
+def match_maps(match_id: int, fresh: bool = False) -> list[dict]:
+    """One row per map played in one match. Maps that weren't played are left out.
+
+    Raises IncompleteMatch if a map has a score but not five agents a side, or if there are
+    no played maps at all.
+    """
+    soup = BeautifulSoup(page(f"/{match_id}", fresh), "html.parser")
     # The page's main header gives sponsor names ("JD Mall JDG Esports (JD Gaming)"); each
     # map's header gives the short name the Kaggle dataset uses, with one exception.
     team_1, team_2 = (KAGGLE_NAMES.get(n, n) for n in
@@ -122,8 +133,10 @@ def match_maps(match_id: int) -> list[dict]:
         tables = game.select("div.ovw-table")  # one per team, team 1 first
         comps = [tuple(sorted(agent_name(img["title"]) for img in t.select(".mod-agents img[title]")))
                  for t in tables]
-        if len(comps) != 2 or any(len(c) != 5 for c in comps) or len(scores) != 2 or not any(scores):
+        if len(scores) != 2 or not any(scores):
             continue  # listed but not played (e.g. the third map of a 2-0)
+        if len(comps) != 2 or any(len(c) != 5 for c in comps):
+            raise IncompleteMatch(f"{map_name} has a score but not five agents a side")
 
         classes = picked.get("class", []) if picked else []
         picked_by = "team_a" if "mod-1" in classes else "team_b" if "mod-2" in classes else "decider"
@@ -136,19 +149,54 @@ def match_maps(match_id: int) -> list[dict]:
             "score_a": scores[0], "score_b": scores[1], "team_a_won": int(scores[0] > scores[1]),
             "patch": patch.group(1) if patch else None,
         })
+    if not rows:
+        raise IncompleteMatch("no played maps on its page")
     return rows
 
 
-def fetch_events(event_ids: list[int], skip=(), fresh: bool = False) -> pd.DataFrame:
-    """Every map of every finished match in these events, except matches in `skip`."""
+def warn(message: str) -> None:
+    """Print a warning, which GitHub Actions also shows on the run's summary page."""
+    print(("::warning::" if "GITHUB_ACTIONS" in os.environ else "  WARNING: ") + message)
+
+
+def check_listing(saved: pd.DataFrame, finished: set[int]) -> None:
+    """Raise if an event with saved matches now lists none of them as finished.
+
+    That means vlr.gg's pages changed or refused us, which would otherwise look exactly like a
+    week without games. An empty list alone proves nothing: an event's matches are only posted
+    shortly before it starts. Every event is read from the same kind of page, so the finished
+    events in data/vlr_events.csv guard the new ones: keep them there.
+    """
+    gone = [event for event, rows in saved.groupby("event") if finished.isdisjoint(rows["match_id"])]
+    if gone:
+        raise ValueError("vlr.gg's match lists can't be read: none of the saved matches are listed "
+                         f"as finished for {', '.join(gone)}")
+
+
+def fetch_events(event_ids: list[int], saved: pd.DataFrame | None = None,
+                 fresh: bool = False) -> pd.DataFrame:
+    """Every map of every finished match in these events, except matches already in `saved`.
+
+    An incomplete match is held back whole, with a warning, so that a later run gets all of it.
+    """
+    listed = {event_id: event_match_ids(event_id, fresh) for event_id in event_ids}
+    skip = set()
+    if saved is not None and len(saved):
+        check_listing(saved, {m for ids in listed.values() for m in ids})
+        skip = set(saved["match_id"])
+
     rows = []
-    skip = set(skip)
-    for event_id in event_ids:
-        ids = [m for m in event_match_ids(event_id, fresh) if m not in skip]
-        before = len(rows)
+    for event_id, finished in listed.items():
+        ids = [m for m in finished if m not in skip]
+        before, held = len(rows), 0
         for match_id in ids:
-            rows.extend(match_maps(match_id))
-        print(f"  event {event_id}: {len(ids)} new matches, {len(rows) - before} maps")
+            try:
+                rows.extend(match_maps(match_id, fresh))
+            except IncompleteMatch as problem:
+                held += 1
+                warn(f"match {match_id} held back until its page is complete: {problem}")
+        print(f"  event {event_id}: {len(ids)} new matches, {len(rows) - before} maps"
+              + (f", {held} held back" if held else ""))
     return pd.DataFrame(rows, columns=COLUMNS)
 
 
@@ -190,7 +238,7 @@ def update() -> pd.DataFrame:
         path = OUT_DIR / f"vlr_maps_{name}.csv"
         saved = read_saved(path) if path.exists() else pd.DataFrame(columns=COLUMNS)
         print(f"{path.name}: {len(saved)} maps saved")
-        new = fetch_events(list(group["event_id"]), skip=saved["match_id"], fresh=True)
+        new = fetch_events(list(group["event_id"]), saved, fresh=True)
         if new.empty:
             continue
         validate(new)

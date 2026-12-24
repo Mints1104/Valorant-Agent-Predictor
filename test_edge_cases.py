@@ -7,6 +7,7 @@ malformed records. Each check below names the case, what should happen, and asse
 """
 
 import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
@@ -14,6 +15,8 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent / "src"))
 
+import dataset  # noqa: E402
+import fetch_vlr_matches as vlr  # noqa: E402
 from dataset import build_map_table, live_map_table, load_vlr_maps, split_season, vlr_map_files  # noqa: E402
 from fetch_vlr_matches import validate  # noqa: E402
 from dates import load_match_dates  # noqa: E402
@@ -142,6 +145,59 @@ raises("a tied score, which Valorant can't have, is refused",
        lambda: validate(sample.assign(score_b=sample["score_a"])), ValueError, "tied")
 raises("a date in the future is refused",
        lambda: validate(sample.assign(played_at=pd.Timestamp("2099-01-01"))), ValueError, "future")
+
+# The weekly update, on made-up vlr.gg pages: one event, one 2-0 match, in a temporary folder.
+FIVE = ["Omen", "Sova", "Jett", "KAY/O", "Sage"]
+
+
+def fake_match(second_map_agents) -> str:
+    def game(game_id, name, agents, score):
+        team = "".join(f'<span class="mod-agents"><img title="{a}"></span>' for a in agents)
+        return (f'<div class="vm-stats-game" data-game-id="{game_id}"><div class="vm-stats-game-header">'
+                f'<div class="team-name">A</div><div class="score">{score[0]}</div>'
+                f'<div class="map-name"><span>{name}</span></div>'
+                f'<div class="team-name">B</div><div class="score">{score[1]}</div></div>'
+                + f'<div class="ovw-table">{team}</div>' * 2 + "</div>")
+    return ('<div class="match-header-super"><div class="match-header-event"><div><div>VCT 2027: Test</div>'
+            '<div class="match-header-event-series">Groups: Round 1</div></div></div>'
+            '<div class="moment-tz-convert" data-utc-ts="2026-10-20 05:00:00"></div></div>'
+            + game(1, "Lotus", FIVE, (13, 7)) + game(2, "Haven", second_map_agents, (13, 9))
+            + game(3, "Split", [], (0, 0)))
+
+
+def fake_list(status: str) -> str:
+    return f'<a class="match-item" href="/99/a-vs-b"><div class="ml-status">{status}</div></a>'
+
+
+pages = {}
+real = vlr.OUT_DIR, vlr.EVENTS_FILE, vlr.page
+with tempfile.TemporaryDirectory() as folder:
+    vlr.OUT_DIR, vlr.EVENTS_FILE = Path(folder), Path(folder) / "vlr_events.csv"
+    vlr.page = lambda path, fresh=False: pages["list" if "event" in path else "match"]
+    try:
+        vlr.EVENTS_FILE.write_text("event_id,file,name\n1,test,VCT 2027 Test\n")
+        saved_file = Path(folder) / "vlr_maps_test.csv"
+        pages["list"] = "<html></html>"
+        check("an event with no matches posted yet is not an error", vlr.update().empty)
+        pages.update(list=fake_list("Upcoming"), match=fake_match(FIVE))
+        check("a match still to come isn't fetched", vlr.update().empty)
+        pages.update(list=fake_list("Completed"), match=fake_match(FIVE[:4]))
+        check("a match with one map's agents missing is held back whole, not saved in part",
+              vlr.update().empty and not saved_file.exists())
+        pages["match"] = fake_match(FIVE)
+        check("once its page is complete, both played maps are saved, and the unplayed third isn't",
+              list(vlr.update()["map"]) == ["Lotus", "Haven"] and len(vlr.read_saved(saved_file)) == 2)
+        check("a saved match isn't fetched again", vlr.update().empty)
+        before = saved_file.read_bytes()
+        for problem, text in {"an unreadable page": "<html>new layout</html>",
+                              "a renamed status": fake_list("Finished")}.items():
+            pages["list"] = text
+            raises(f"{problem} fails the update instead of passing for a quiet week",
+                   vlr.update, ValueError, "can't be read")
+        check("and what was saved is left as it was", saved_file.read_bytes() == before)
+    finally:
+        vlr.OUT_DIR, vlr.EVENTS_FILE, vlr.page = real
+
 assets = Path(__file__).parent / "assets"
 no_image = sorted({a for comp in list(every["comp_a"]) + list(every["comp_b"]) for a in comp
                    if not (assets / "agents" / f"{a}.png").exists()}
@@ -171,12 +227,17 @@ check("an agent with no known role turns the check off rather than guess",
       missing_roles(["jett", "raze", "neon", "sova", "newagent"], every_lineup) == [])
 
 print("\n4. The app, with awkward choices")
+import streamlit as st  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
+# These checks name maps and agents, so they run on the games up to Champions 2026, which won't
+# change. Naming them on live data would fail, and block the weekly update, whenever Riot
+# rotates the map pool. Section 5 checks the app on everything saved, naming none.
+dataset.vlr_map_files = lambda: [dataset.VLR_MAPS]
 at = AppTest.from_file(str(Path(__file__).parent / "streamlit_app.py"), default_timeout=900)
 at.run()
 offered = at.selectbox(key="map").options
-check("only maps in the current pool are offered: Summit is, Icebox and Breeze aren't",
+check("only maps in the pool at Champions 2026 are offered: Summit is, Icebox and Breeze aren't",
       not at.exception and "Summit" in offered and "Icebox" not in offered and "Breeze" not in offered)
 at.selectbox(key="map").set_value("Summit")              # new after the Kaggle data ends
 at.multiselect(key="locked").set_value([])
@@ -219,5 +280,26 @@ for page in ("app_pages/meta.py", "app_pages/do_agents_matter.py"):
 at.multiselect[0].set_value([])                          # team A picks no agents at all
 at.run()
 check("do agents matter: an empty line-up doesn't crash it", not at.exception)
+
+print("\n5. The app, on every game saved so far")
+dataset.vlr_map_files = vlr_map_files
+st.cache_data.clear()                                    # the pages would keep section 4's games
+at = AppTest.from_file(str(Path(__file__).parent / "streamlit_app.py"), default_timeout=900)
+at.run()
+offered = at.selectbox(key="map").options
+last_match = every[every["match_id"] == every["match_id"].iloc[-1]]
+check("seven maps are offered, including those of the latest match",
+      not at.exception and len(offered) == 7 and set(last_match["map"]) <= set(offered))
+latest_agents = list(every["comp_a"].iloc[-1])
+for name in offered:
+    for locked in ([], latest_agents[:4]):
+        at.selectbox(key="map").set_value(name)
+        at.multiselect(key="locked").set_value(locked)
+        at.run()
+        check(f"{name} with {len(locked)} agents locked in works",
+              not at.exception and at.selectbox(key="map").value == name)
+at.switch_page("app_pages/meta.py")
+at.run()
+check("app_pages/meta.py loads", not at.exception)
 
 print("\nAll edge cases handled.")
