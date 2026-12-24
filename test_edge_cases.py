@@ -169,11 +169,12 @@ def fake_list(status: str) -> str:
     return f'<a class="match-item" href="/99/a-vs-b"><div class="ml-status">{status}</div></a>'
 
 
-pages = {}
-real = vlr.OUT_DIR, vlr.EVENTS_FILE, vlr.page
+pages, warnings = {}, []
+real = vlr.OUT_DIR, vlr.EVENTS_FILE, vlr.page, vlr.warn
 with tempfile.TemporaryDirectory() as folder:
     vlr.OUT_DIR, vlr.EVENTS_FILE = Path(folder), Path(folder) / "vlr_events.csv"
     vlr.page = lambda path, fresh=False: pages["list" if "event" in path else "match"]
+    vlr.warn = warnings.append   # kept, not printed: GitHub would show it as a real warning
     try:
         vlr.EVENTS_FILE.write_text("event_id,file,name\n1,test,VCT 2027 Test\n")
         saved_file = Path(folder) / "vlr_maps_test.csv"
@@ -184,6 +185,7 @@ with tempfile.TemporaryDirectory() as folder:
         pages.update(list=fake_list("Completed"), match=fake_match(FIVE[:4]))
         check("a match with one map's agents missing is held back whole, not saved in part",
               vlr.update().empty and not saved_file.exists())
+        check("and a warning names the match", len(warnings) == 1 and "match 99 held back" in warnings[0])
         pages["match"] = fake_match(FIVE)
         check("once its page is complete, both played maps are saved, and the unplayed third isn't",
               list(vlr.update()["map"]) == ["Lotus", "Haven"] and len(vlr.read_saved(saved_file)) == 2)
@@ -196,7 +198,7 @@ with tempfile.TemporaryDirectory() as folder:
                    vlr.update, ValueError, "can't be read")
         check("and what was saved is left as it was", saved_file.read_bytes() == before)
     finally:
-        vlr.OUT_DIR, vlr.EVENTS_FILE, vlr.page = real
+        vlr.OUT_DIR, vlr.EVENTS_FILE, vlr.page, vlr.warn = real
 
 assets = Path(__file__).parent / "assets"
 no_image = sorted({a for comp in list(every["comp_a"]) + list(every["comp_b"]) for a in comp
